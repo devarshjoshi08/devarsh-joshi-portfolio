@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Devarsh Joshi - Senior Executive, Data Analysis & Automation at Educational Initiatives. Transforming Educational Data into Actionable Insights.">
+    <meta name="keywords" content="Data Analyst, PowerBI, Dashboard Development, Educational Data, Python, VBA, SQL">
+    <meta name="author" content="Devarsh Ashwinbhai Joshi">
+    <title>Devarsh Ashwinbhai Joshi - Data Analyst | Business Intelligence Specialist Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Professional Theme */
+            --primary-bg: #0f172a;
+            --secondary-bg: #1e293b;
+            --accent-bg: #334155;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Animation Variables */
+            --transition-fast: 0.15s ease-in-out;
+            --transition-normal: 0.3s ease-in-out;
+            --transition-slow: 0.6s ease-in-out;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--primary-bg);
+            overflow-x: hidden;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+        }
+        
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-color);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            padding: 2rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero-tagline {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+        
+        .profile-placeholder {
+            width: 100%;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent-color);
+        }
+        
+        .about-content h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .about-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            transition: transform var(--transition-normal);
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .skill-category h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .skill-level {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        
+        .skill-bar {
+            height: 6px;
+            background: var(--accent-bg);
+            border-radius: 3px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .project-header {
+            padding: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-tag {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+            padding: 0.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+        }
+        
+        .metric-value {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+        
+        .metric-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Experience & Achievements */
+        .experience-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            border: 3px solid var(--primary-bg);
+        }
+        
+        .timeline-title {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-company {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-duration {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .achievement-list {
+            list-style: none;
+        }
+        
+        .achievement-list li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .achievement-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+        
+        /* Achievements Grid */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .achievement-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            text-align: center;
+            transition: transform var(--transition-normal);
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            transition: transform var(--transition-normal);
+        }
+        
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .contact-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--accent-bg);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        textarea.form-control {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--secondary-bg);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-normal);
+            border: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        
+        .social-link:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Intersection Observer Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .dashboards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .achievements-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary-bg);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                border-top: 1px solid rgba(51, 65, 85, 0.3);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section {
+                padding: 3rem 1rem;
+            }
+            
+            .nav-container {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dashboard-image-container {
+                height: 200px;
+            }
+            
+            .dashboard-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .impact-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-content {
+                max-width: 95vw;
+                max-height: 85vh;
+                padding: 1rem;
+            }
+        }
+        
+        /* Contact info inline styles */
+        .contact-info-inline {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .contact-info-inline p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .contact-info-inline strong {
+            color: var(--accent-color);
+        }
+        
+        /* Section subtitle */
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Dashboard Showcase Styles */
+        .dashboards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .dashboard-image-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .dashboard-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        
+        .dashboard-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all var(--transition-normal);
+            color: white;
+        }
+        
+        .dashboard-image-container:hover .dashboard-overlay {
+            opacity: 1;
+        }
+        
+        .dashboard-image-container:hover .dashboard-image {
+            transform: scale(1.1);
+        }
+        
+        .dashboard-overlay i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-info {
+            padding: 1.5rem;
+        }
+        
+        .dashboard-info h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .dashboard-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .dashboard-metrics .metric {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+        
+        .dashboard-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .dashboard-tech .tech-tag {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Dashboard Summary */
+        .dashboard-summary {
+            margin-top: 3rem;
+        }
+        
+        .summary-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            text-align: center;
+        }
+        
+        .summary-card h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .summary-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .impact-item {
+            text-align: center;
+        }
+        
+        .impact-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Education Styles */
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .education-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            transition: transform var(--transition-normal);
+        }
+        
+        .education-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .education-category h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .education-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+        }
+        
+        .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .education-degree h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .education-institution {
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .education-duration {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .education-grade {
+            color: var(--success-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .certification-item {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .cert-info {
+            flex: 1;
+        }
+        
+        .cert-info h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+        
+        .cert-issuer {
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .cert-year {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .cert-badge {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        /* Achievement Categories */
+        .achievements-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .achievement-category {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            transition: transform var(--transition-normal);
+        }
+        
+        .achievement-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .achievement-category h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .achievement-details {
+            list-style: none;
+        }
+        
+        .achievement-details li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .achievement-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        /* Dashboard Modal */
+        .dashboard-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .dashboard-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Devarsh Joshi</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#dashboards" class="nav-link">Dashboards</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Devarsh Joshi</h1>
+            <h2 class="hero-subtitle">Data Analyst | Business Intelligence Specialist</h2>
+            <p class="hero-tagline">3+ Years Experience in EdTech • 274K+ Students Tracked • 80% Process Automation Achieved</p>
+            <div class="hero-buttons">
+                <a href="#dashboards" class="btn btn-primary">
+                    <i class="fas fa-chart-line"></i> View PowerBI Dashboards
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Get In Touch
+                </a>
+                <a href="#" class="btn btn-outline" onclick="downloadCV()">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title fade-in">About Me</h2>
+        <div class="about-grid">
+            <div class="about-image slide-left">
+                <div class="profile-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="about-content slide-right">
+                <h3>Data Analyst | Business Intelligence Specialist</h3>
+                <p class="about-text">
+                    Results-driven Data Analyst with 3+ years of progressive experience in EdTech industry, 
+                    specializing in data management, business intelligence, and process automation. 
+                    Demonstrated expertise in SQL, MongoDB, Power BI, and Python with a proven track record 
+                    of reducing manual processes by 80% and delivering strategic insights to C-level executives.
+                </p>
+                <p class="about-text">
+                    Currently serving as Senior Executive - Data Analytics &amp; Operations at Educational 
+                    Initiatives Private Limited, Ahmedabad. I lead end-to-end assessment management across 
+                    8 Indian states, deliver fortnightly executive reports to CEO, and have revamped 
+                    comprehensive Power BI dashboard ecosystem serving 274K+ students across 2156 schools.
+                </p>
+                <div class="contact-info-inline">
+                    <p><strong>Email:</strong> devarshjoshi2001@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 8980823248</p>
+                    <p><strong>Location:</strong> Ahmedabad, Gujarat, India</p>
+                    <p><strong>LinkedIn:</strong> linkedin.com/in/devarsh-joshi-746b41190/</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">80%</span>
+                        <span class="stat-label">Automation Achieved</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">274K+</span>
+                        <span class="stat-label">Students Tracked</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2156</span>
+                        <span class="stat-label">Schools Managed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">84.93%</span>
+                        <span class="stat-label">Active User Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Devices Managed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2 class="section-title fade-in">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-chart-bar"></i> Data Analysis</h3>
+                <div class="skill-item">
+                    <span class="skill-name">PowerBI</span>
+                    <span class="skill-level">90%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="90"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">Excel (Advanced)</span>
+                    <span class="skill-level">95%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="95"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">SQL</span>
+                    <span class="skill-level">85%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="85"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">Data Visualization</span>
+                    <span class="skill-level">90%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="90"></div>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-code"></i> Programming</h3>
+                <div class="skill-item">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-level">75%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="75"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">VBA</span>
+                    <span class="skill-level">90%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="90"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-level">70%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="70"></div>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-database"></i> Databases</h3>
+                <div class="skill-item">
+                    <span class="skill-name">MongoDB</span>
+                    <span class="skill-level">75%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="75"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">ClickHouse</span>
+                    <span class="skill-level">70%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="70"></div>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">SQL Server</span>
+                    <span class="skill-level">80%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="80"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Dashboard Showcase Section -->
+    <section id="dashboards" class="section">
+        <h2 class="section-title fade-in">My Work - PowerBI Dashboards</h2>
+        <p class="section-subtitle">Comprehensive business intelligence solutions serving 274K+ students across 2156 schools</p>
+        
+        <div class="dashboards-grid">
+            <div class="dashboard-card fade-in" data-dashboard="lic-mapping">
+                <div class="dashboard-image-container">
+                    <img src=".\assets\Screenshot_5.png" alt="LIC Mapping Dashboard" class="dashboard-image" loading="lazy">
+                    <div class="dashboard-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Click to view full size</span>
+                    </div>
+                </div>
+                <div class="dashboard-info">
+                    <h3>LIC Mapping Dashboard</h3>
+                    <p>Geographic visualization dashboard showing coordinator distribution across India with interactive mapping capabilities.</p>
+                    <div class="dashboard-metrics">
+                        <span class="metric">4 Associate Managers</span>
+                        <span class="metric">10 Project Leads</span>
+                        <span class="metric">19 Coordinators</span>
+                        <span class="metric">158 Shiksha Saathi</span>
+                        <span class="metric">56K Active Users</span>
+                        <span class="metric">1225 Schools Mapped</span>
+                    </div>
+                    <div class="dashboard-tech">
+                        <span class="tech-tag">PowerBI</span>
+                        <span class="tech-tag">Geo-mapping</span>
+                        <span class="tech-tag">Data Integration</span>
+                        <span class="tech-tag">SQL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card fade-in" data-dashboard="usage-engagement">
+                <div class="dashboard-image-container">
+                    <img src=".\assets\Screenshot_24.png" alt="Shiksha Overall Usage Engagement Dashboard" class="dashboard-image" loading="lazy">
+                    <div class="dashboard-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Click to view full size</span>
+                    </div>
+                </div>
+                <div class="dashboard-info">
+                    <h3>Shiksha Overall Usage Engagement</h3>
+                    <p>Comprehensive usage analytics tracking student engagement across all schools with real-time monitoring.</p>
+                    <div class="dashboard-metrics">
+                        <span class="metric">2156 Total Schools</span>
+                        <span class="metric">2011 Active Schools (93.2%)</span>
+                        <span class="metric">274,384 Total Students</span>
+                        <span class="metric">84.93% Active Users</span>
+                        <span class="metric">860.24 mins Cumulative Avg Usage</span>
+                        <span class="metric">58.01 mins Weekly Avg Usage</span>
+                    </div>
+                    <div class="dashboard-tech">
+                        <span class="tech-tag">PowerBI</span>
+                        <span class="tech-tag">Usage Analytics</span>
+                        <span class="tech-tag">Real-time Tracking</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card fade-in" data-dashboard="procurement">
+                <div class="dashboard-image-container">
+                    <img src=".\assets\Screenshot_25.png" alt="Procurement Analytics Dashboard" class="dashboard-image" loading="lazy">
+                    <div class="dashboard-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Click to view full size</span>
+                    </div>
+                </div>
+                <div class="dashboard-info">
+                    <h3>Procurement Analytics Dashboard</h3>
+                    <p>Financial and procurement tracking dashboard with comprehensive cost analysis and status monitoring.</p>
+                    <div class="dashboard-metrics">
+                        <span class="metric">₹9.10M Total Cost</span>
+                        <span class="metric">18.36 Avg Procurement Days</span>
+                        <span class="metric">11 EI Bills Processed</span>
+                        <span class="metric">3 Open Cases</span>
+                        <span class="metric">100% Completion Rate</span>
+                    </div>
+                    <div class="dashboard-tech">
+                        <span class="tech-tag">PowerBI</span>
+                        <span class="tech-tag">Financial Analytics</span>
+                        <span class="tech-tag">Status Tracking</span>
+                        <span class="tech-tag">DAX</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card fade-in" data-dashboard="baseline-status">
+                <div class="dashboard-image-container">
+                    <img src=".\assets\Screenshot_26.png" alt="Baseline Overall Status Dashboard" class="dashboard-image" loading="lazy">
+                    <div class="dashboard-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Click to view full size</span>
+                    </div>
+                </div>
+                <div class="dashboard-info">
+                    <h3>Baseline Overall Status Dashboard</h3>
+                    <p>Assessment performance dashboard showing completion rates and state-wise analysis with detailed performance metrics.</p>
+                    <div class="dashboard-metrics">
+                        <span class="metric">45,821 Active Users</span>
+                        <span class="metric">31K Language Assessments</span>
+                        <span class="metric">29K Math Assessments</span>
+                        <span class="metric">73.84% Language Avg</span>
+                        <span class="metric">65.50% Math Avg</span>
+                        <span class="metric">69.67% Overall Avg</span>
+                    </div>
+                    <div class="dashboard-tech">
+                        <span class="tech-tag">PowerBI</span>
+                        <span class="tech-tag">Assessment Analytics</span>
+                        <span class="tech-tag">Performance Tracking</span>
+                        <span class="tech-tag">Statistical Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-summary fade-in">
+            <div class="summary-card">
+                <h4>Dashboard Impact</h4>
+                <p>These comprehensive PowerBI dashboards serve <strong>50+ internal users and stakeholders</strong>, providing real-time insights for strategic decision-making across Educational Initiatives' operations.</p>
+                <div class="impact-metrics">
+                    <div class="impact-item">
+                        <span class="impact-number">274K+</span>
+                        <span class="impact-label">Students Tracked</span>
+                    </div>
+                    <div class="impact-item">
+                        <span class="impact-number">2156</span>
+                        <span class="impact-label">Schools Monitored</span>
+                    </div>
+                    <div class="impact-item">
+                        <span class="impact-number">8</span>
+                        <span class="impact-label">Indian States</span>
+                    </div>
+                    <div class="impact-item">
+                        <span class="impact-number">Real-time</span>
+                        <span class="impact-label">Data Updates</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2 class="section-title fade-in">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3 class="project-title">PowerBI MAU Dashboard System</h3>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Automated dashboard system with role-based access and multi-domain email distribution. 
+                        Features advanced filtering, automated report generation, and seamless data integration.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">PowerBI</span>
+                        <span class="tech-tag">VBA</span>
+                        <span class="tech-tag">Excel</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">Email Automation</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric-item">
+                            <div class="metric-value">50+</div>
+                            <div class="metric-label">Reports</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">100+</div>
+                            <div class="metric-label">Users</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">20hrs</div>
+                            <div class="metric-label">Time Saved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3 class="project-title">Baseline Assessment Analytics</h3>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Comprehensive assessment reporting system processing 44K+ student assessments across 
+                        multiple states with automated validation and statistical analysis.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Excel VBA</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Data Analysis</span>
+                        <span class="tech-tag">Statistical Reporting</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric-item">
+                            <div class="metric-value">44K+</div>
+                            <div class="metric-label">Students</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">7</div>
+                            <div class="metric-label">States</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">Auto</div>
+                            <div class="metric-label">Reports</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3 class="project-title">Interactive PowerBI Dashboards</h3>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Suite of interactive dashboards including LIC mapping with geographic visualization, 
+                        real-time usage engagement tracking, and comprehensive analytics for educational programs.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">PowerBI</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">Data Visualization</span>
+                        <span class="tech-tag">DAX</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric-item">
+                            <div class="metric-value">2156</div>
+                            <div class="metric-label">Schools</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">84.9%</div>
+                            <div class="metric-label">Active Users</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">274K+</div>
+                            <div class="metric-label">Students</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3 class="project-title">Role-Based Data Management</h3>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Excel-based system with automated role-based access control, intelligent filtering, 
+                        and automated email distribution for educational data management across 1000+ schools.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">VBA</span>
+                        <span class="tech-tag">Excel</span>
+                        <span class="tech-tag">SMTP</span>
+                        <span class="tech-tag">Access Control</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric-item">
+                            <div class="metric-value">1000+</div>
+                            <div class="metric-label">Schools</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">50+</div>
+                            <div class="metric-label">Users</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Automation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <h2 class="section-title fade-in">Work Experience</h2>
+        <div class="experience-timeline">
+            <div class="timeline-item fade-in">
+                <h3 class="timeline-title">Senior Executive - Data Analytics &amp; Operations</h3>
+                <h4 class="timeline-company">Educational Initiatives Private Limited, Ahmedabad</h4>
+                <p class="timeline-duration">July 2024 - Present</p>
+                <ul class="achievement-list">
+                    <li>Lead end-to-end assessment management across 8 Indian states</li>
+                    <li>Deliver fortnightly executive reports to CEO and department leadership</li>
+                    <li>Revamped comprehensive Power BI dashboard ecosystem</li>
+                    <li>Implemented MDM across 500+ organizational devices</li>
+                    <li>Manage student class upgrade processes across multiple schools</li>
+                    <li>Developed multiple Redash dashboards using advanced SQL</li>
+                    <li>Generate AI-enhanced insights for strategic decision-making</li>
+                </ul>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <h3 class="timeline-title">Executive - Data Management &amp; Analytics</h3>
+                <h4 class="timeline-company">Educational Initiatives Private Limited, Ahmedabad</h4>
+                <p class="timeline-duration">June 2022 - July 2024</p>
+                <ul class="achievement-list">
+                    <li>Conducted data quality audits using SQL and MongoDB</li>
+                    <li>Generated quarterly, half-yearly, and annual impact reports</li>
+                    <li>Automated 80% of routine tasks saving 15+ hours weekly</li>
+                    <li>Improved data accuracy from 88% to 98%</li>
+                    <li>Delivered weekly status reports to field teams across states</li>
+                    <li>Developed comprehensive Power BI visualizations</li>
+                    <li>Collaborated via JIRA for seamless issue resolution</li>
+                </ul>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <h3 class="timeline-title">Customer Support Specialist (Contract)</h3>
+                <h4 class="timeline-company">Educational Initiatives Private Limited, Ahmedabad</h4>
+                <p class="timeline-duration">January 2022 - June 2022</p>
+                <ul class="achievement-list">
+                    <li>Managed technical queries via multiple communication channels</li>
+                    <li>Provided MongoDB root-cause analysis for data issues</li>
+                    <li>Supported Raspberry Pi installations for Naandi Project</li>
+                    <li>Maintained comprehensive JIRA tickets for issue tracking</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <h2 class="section-title fade-in">Education &amp; Certifications</h2>
+        
+        <div class="education-grid">
+            <div class="education-category fade-in">
+                <h3><i class="fas fa-graduation-cap"></i> Academic Qualifications</h3>
+                
+                <div class="education-item">
+                    <div class="education-degree">
+                        <h4>Master of Computer Applications (MCA)</h4>
+                        <p class="education-institution">IGNOU C.D. Arts College</p>
+                        <p class="education-duration">2022 - Present</p>
+                        <p class="education-grade">Pursuing</p>
+                    </div>
+                </div>
+                
+                <div class="education-item">
+                    <div class="education-degree">
+                        <h4>Bachelor of Computer Applications (BCA)</h4>
+                        <p class="education-institution">Navgujarat College of Computer Application</p>
+                        <p class="education-duration">2019 - 2022</p>
+                        <p class="education-grade">First Class</p>
+                    </div>
+                </div>
+                
+                <div class="education-item">
+                    <div class="education-degree">
+                        <h4>Higher Secondary Certificate (HSC) - Science</h4>
+                        <p class="education-institution">Navsarjan Higher Secondary School</p>
+                        <p class="education-duration">2017 - 2019</p>
+                        <p class="education-grade">Distinction</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="education-category fade-in">
+                <h3><i class="fas fa-certificate"></i> Professional Certifications</h3>
+                
+                <div class="certification-item">
+                    <div class="cert-info">
+                        <h4>Power BI Certification</h4>
+                        <p class="cert-issuer">Microsoft</p>
+                        <p class="cert-year">2024</p>
+                        <div class="cert-badge">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="certification-item">
+                    <div class="cert-info">
+                        <h4>Advanced Excel and Data Analysis</h4>
+                        <p class="cert-issuer">Microsoft</p>
+                        <p class="cert-year">2023</p>
+                        <div class="cert-badge">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Achievements Section -->
+    <section id="achievements" class="section">
+        <h2 class="section-title fade-in">Key Achievements</h2>
+        
+        <div class="achievements-categories">
+            <div class="achievement-category fade-in">
+                <h3>Process Automation Excellence</h3>
+                <ul class="achievement-details">
+                    <li>Automated 80% of routine data management tasks</li>
+                    <li>Saved 15+ hours weekly across teams</li>
+                    <li>Improved data accuracy from 88% to 98%</li>
+                    <li>Reduced error rates from 12% to 2%</li>
+                </ul>
+            </div>
+            
+            <div class="achievement-category fade-in">
+                <h3>Dashboard Development Leadership</h3>
+                <ul class="achievement-details">
+                    <li>Created comprehensive Power BI dashboard ecosystem</li>
+                    <li>Serving 50+ internal users and stakeholders</li>
+                    <li>Impact tracking, procurement, assessment monitoring</li>
+                    <li>Real-time data visualization and reporting</li>
+                </ul>
+            </div>
+            
+            <div class="achievement-category fade-in">
+                <h3>Multi-State Operations Management</h3>
+                <ul class="achievement-details">
+                    <li>Managed assessments across 8 Indian states</li>
+                    <li>Coordinated with 100+ field personnel</li>
+                    <li>Achieved 98% on-time completion rate</li>
+                    <li>Processed data for 274K+ students</li>
+                </ul>
+            </div>
+            
+            <div class="achievement-category fade-in">
+                <h3>Technology Implementation</h3>
+                <ul class="achievement-details">
+                    <li>Led MDM deployment for 500+ devices</li>
+                    <li>Reduced device-related issues by 70%</li>
+                    <li>Trained 25+ field team members</li>
+                    <li>Created comprehensive training materials</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="achievements-grid">
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">3+</span>
+                <p class="achievement-desc">Years progressive experience in EdTech</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">80%</span>
+                <p class="achievement-desc">Process automation achieved</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">274K+</span>
+                <p class="achievement-desc">Students tracked across systems</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">2156</span>
+                <p class="achievement-desc">Schools managed</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">84.93%</span>
+                <p class="achievement-desc">Active user engagement rate</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">98%</span>
+                <p class="achievement-desc">Data accuracy achieved</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">500+</span>
+                <p class="achievement-desc">Devices managed via MDM</p>
+            </div>
+            <div class="achievement-card fade-in">
+                <span class="achievement-number">15hrs</span>
+                <p class="achievement-desc">Weekly time saved through automation</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-info slide-left">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>devarshjoshi2001@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>LinkedIn</h4>
+                        <p>linkedin.com/in/devarsh-joshi-746b41190/</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>GitHub</h4>
+                        <p>github.com/devarsh-joshi</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>+91 8980823248</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Ahmedabad, Gujarat, India</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Availability</h4>
+                        <p>Immediate • 30 Days Notice</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form slide-right">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2024 Devarsh Ashwinbhai Joshi. Built with passion for data &amp; education.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">Data Analyst | Business Intelligence Specialist | 3+ Years EdTech Experience</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">Ready to deploy on GitHub Pages</p>
+    </footer>
+    
+    <!-- Scroll to Top Button -->
+    <a href="#home" class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when link is clicked
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Active navigation link
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Scroll to top button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate skill bars
+                    if (entry.target.classList.contains('skill-category')) {
+                        const skillBars = entry.target.querySelectorAll('.skill-progress');
+                        skillBars.forEach(bar => {
+                            setTimeout(() => {
+                                bar.style.width = bar.getAttribute('data-width') + '%';
+                            }, 300);
+                        });
+                    }
+                    
+                    // Animate achievement numbers
+                    if (entry.target.classList.contains('achievement-card')) {
+                        const number = entry.target.querySelector('.achievement-number');
+                        const finalValue = number.textContent;
+                        animateNumber(number, finalValue);
+                    }
+                    
+                    // Animate stat numbers
+                    if (entry.target.classList.contains('stat-item')) {
+                        const number = entry.target.querySelector('.stat-number');
+                        const finalValue = number.textContent;
+                        animateNumber(number, finalValue);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Observe skill categories, achievement cards, and stat items
+        document.querySelectorAll('.skill-category, .achievement-card, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Number animation function
+        function animateNumber(element, finalValue) {
+            const isPercentage = finalValue.includes('%');
+            const hasPlus = finalValue.includes('+');
+            const hasK = finalValue.includes('K');
+            const isTime = finalValue.includes('hrs');
+            
+            let numericValue = parseFloat(finalValue.replace(/[^0-9.]/g, ''));
+            if (hasK) numericValue *= 1000;
+            
+            let current = 0;
+            const increment = numericValue / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= numericValue) {
+                    current = numericValue;
+                    clearInterval(timer);
+                }
+                
+                let displayValue = Math.floor(current);
+                if (hasK && displayValue >= 1000) {
+                    displayValue = Math.floor(displayValue / 1000) + 'K';
+                }
+                if (hasPlus) displayValue += '+';
+                if (isPercentage) displayValue += '%';
+                if (isTime && finalValue.includes('hrs')) displayValue += 'hrs';
+                
+                element.textContent = displayValue;
+            }, 20);
+        }
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success message
+            const button = contactForm.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+            button.style.background = 'var(--success-color)';
+            
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                contactForm.reset();
+                button.innerHTML = originalText;
+                button.style.background = '';
+            }, 2000);
+        });
+        
+        // Download CV function
+        function downloadCV() {
+            // Create a comprehensive CV content
+            const cvContent = `
+Devarsh Ashwinbhai Joshi - Professional Resume
+==============================================
+
+DATA ANALYST | BUSINESS INTELLIGENCE SPECIALIST
+3+ Years Experience in EdTech Industry
+
+CONTACT INFORMATION:
+Email: devarshjoshi2001@gmail.com
+Phone: +91 8980823248
+LinkedIn: linkedin.com/in/devarsh-joshi-746b41190/
+Location: Ahmedabad, Gujarat, India
+Date of Birth: August 8, 2001
+
+PROFESSIONAL SUMMARY:
+Results-driven Data Analyst with 3+ years of progressive experience in EdTech industry,
+specializing in data management, business intelligence, and process automation.
+Demonstrated expertise in SQL, MongoDB, Power BI, and Python with a proven track record
+of reducing manual processes by 80% and delivering strategic insights to C-level executives.
+
+CORE TECHNICAL SKILLS:
+
+Database Management:
+• SQL (Advanced)
+• MongoDB (Expert)
+• MySQL
+
+Business Intelligence:
+• Power BI (Certified 2024)
+• Redash Dashboard Development
+• Data Visualization
+
+Programming & Automation:
+• Python (Data Automation)
+• Advanced Excel & VBA
+• Process Automation
+
+Project Management:
+• JIRA & Ticketing Systems
+• Cross-functional Coordination
+• MDM (Mobile Device Management)
+
+WORK EXPERIENCE:
+
+Senior Executive - Data Analytics & Operations
+Educational Initiatives Private Limited, Ahmedabad
+July 2024 - Present
+
+Key Responsibilities:
+• Lead end-to-end assessment management across 8 Indian states
+• Deliver fortnightly executive reports to CEO and leadership
+• Revamped comprehensive Power BI dashboard ecosystem
+• Implemented MDM across 500+ organizational devices
+• Manage student class upgrades across multiple schools
+• Develop Redash dashboards using advanced SQL
+• Generate AI-enhanced insights for decision-making
+
+Executive - Data Management & Analytics
+Educational Initiatives Private Limited, Ahmedabad
+June 2022 - July 2024
+
+Key Achievements:
+• Conducted data quality audits using SQL and MongoDB
+• Generated quarterly, half-yearly, and annual impact reports
+• Automated 80% of routine tasks (15+ hours saved weekly)
+• Improved data accuracy from 88% to 98%
+• Delivered weekly status reports to field teams across states
+• Developed comprehensive Power BI visualizations
+
+Customer Support Specialist (Contract)
+Educational Initiatives Private Limited, Ahmedabad
+January 2022 - June 2022
+
+• Managed technical queries via multiple channels
+• Provided MongoDB root-cause analysis
+• Supported Raspberry Pi installations for Naandi Project
+• Maintained JIRA tickets for issue tracking
+
+EDUCATION:
+
+Master of Computer Applications (MCA)
+IGNOU C.D. Arts College
+2022 - Present (Pursuing)
+
+Bachelor of Computer Applications (BCA)
+Navgujarat College - First Class
+2019 - 2022
+
+Higher Secondary Certificate (HSC) - Science Stream
+Navsarjan Higher Secondary School - Distinction
+2017 - 2019
+
+KEY ACHIEVEMENTS & PROJECTS:
+
+Process Optimization Initiative:
+• Automated 80% of routine tasks
+• Saved 15+ hours weekly
+• Improved data accuracy from 88% to 98%
+• Reduced error rates from 12% to 2%
+
+Business Intelligence Dashboard Development:
+• Comprehensive Power BI solution
+• Impact metrics, procurement tracking, assessment monitoring
+• Serving 50+ internal users and stakeholders
+• 4 Major Dashboards: LIC Mapping, Usage Engagement, Procurement, Assessment Analytics
+
+Multi-State Assessment Management:
+• Managed assessments across 8 Indian states
+• Coordinated with 100+ field personnel
+• 98% on-time completion rate
+
+MDM Implementation:
+• Deployed across 500+ devices
+• Reduced device issues by 70%
+• Trained 25+ field team members
+
+CERTIFICATIONS:
+• Power BI Certification - Microsoft (2024)
+• Advanced Excel and Data Analysis - Microsoft (2023)
+
+ADDITIONAL INFORMATION:
+Languages: English (Fluent), Hindi (Native), Gujarati (Native)
+Availability: Immediate
+Willing to Relocate: Yes
+Notice Period: 30 Days
+
+KEY METRICS:
+• 274K+ students tracked across systems
+• 2156 schools managed
+• 84.93% active user engagement rate
+• 500+ devices managed via MDM implementation
+• 98% data accuracy achieved
+• 15 hours/week time saved through automation
+
+Senior Executive - Data Analysis & Automation
+Educational Initiatives, Gujarat, India
+
+CONTACT:
+Email: devarsh.joshi@example.com
+Location: Gujarat, India
+
+SUMMARY:
+Data analyst and developer specializing in dashboard development, report automation,
+and educational data management. Proven track record of building scalable solutions
+that serve 274K+ students across 2156 schools.
+
+KEY ACHIEVEMENTS:
+• 274K+ students tracked across systems
+• 2156 schools managed
+• 84.93% active user engagement rate
+• 80-95% SQL query performance improvement
+• 50+ automated reports deployed
+• 20 hours/week time saved through automation
+
+TECHNICAL SKILLS:
+Data Analysis: PowerBI (90%), Excel Advanced (95%), SQL (85%)
+Programming: Python (75%), VBA (90%), JavaScript (70%)
+Databases: MongoDB (75%), ClickHouse (70%), SQL Server (80%)
+Tools: DBeaver, PowerBI Desktop, Adobe Admin Console, Headwind MDM
+
+FEATURED PROJECTS:
+1. PowerBI MAU Dashboard System
+   - Automated dashboard with role-based access
+   - 50+ automated reports, 100+ users, 20hrs/week saved
+
+2. Baseline Assessment Analytics
+   - 44K+ student assessments across 7 states
+   - Automated validation and reporting
+
+3. Interactive PowerBI Dashboards
+   - Geographic visualization and real-time tracking
+   - 2156 schools, 84.9% active users, 274K+ students
+
+4. Role-Based Data Management System
+   - Excel-based system with access control
+   - 1000+ schools, 50+ users, 100% automation
+
+
+---
+Generated from Professional Portfolio
+PowerBI Dashboard Specialist | Educational Data Analytics Expert
+Ready for immediate deployment and collaboration
+            `;
+
+            const blob = new Blob([cvContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Devarsh_Joshi_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Add loading animation on page load
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero::before');
+            parallaxElements.forEach(element => {
+                element.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+        });
+
+        // Typing effect for hero tagline (optional enhancement)
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        
+        // Dashboard Modal Functionality
+        function initializeDashboardModal() {
+            // Create modal HTML
+            const modalHTML = `
+                <div id="dashboardModal" class="dashboard-modal">
+                    <div class="modal-content">
+                        <button class="modal-close" onclick="closeDashboardModal()">×</button>
+                        <img id="modalImage" class="modal-image" src="" alt="">
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add click event listeners to dashboard cards
+            document.querySelectorAll('.dashboard-image-container').forEach(container => {
+                container.addEventListener('click', function() {
+                    const img = this.querySelector('.dashboard-image');
+                    openDashboardModal(img.src, img.alt);
+                });
+            });
+            
+            // Close modal on background click
+            document.getElementById('dashboardModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeDashboardModal();
+                }
+            });
+            
+            // Close modal on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeDashboardModal();
+                }
+            });
+        }
+        
+        function openDashboardModal(src, alt) {
+            const modal = document.getElementById('dashboardModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = src;
+            modalImage.alt = alt;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeDashboardModal() {
+            const modal = document.getElementById('dashboardModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Initialize dashboard modal after page load
+        window.addEventListener('load', () => {
+            initializeDashboardModal();
+        });
+        
+        // Initialize typing effect after page load
+        setTimeout(() => {
+            const tagline = document.querySelector('.hero-tagline');
+            const originalText = tagline.textContent;
+            typeWriter(tagline, originalText, 30);
+        }, 1000);
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Press 'h' to go to home
+            if (e.key.toLowerCase() === 'h') {
+                document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+            }
+            // Press 'c' to go to contact
+            if (e.key.toLowerCase() === 'c' && !e.ctrlKey) {
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            }
+            // Press 'p' to go to projects
+            if (e.key.toLowerCase() === 'p') {
+                document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
+        // Console message for recruiters
+        console.log(`
+%c🚀 Welcome to Devarsh Joshi's Portfolio! %c
+
+%cLooking for a skilled Data Analyst & Developer?
+%c✅ 274K+ students tracked
+%c✅ 2156 schools managed  
+%c✅ 50+ automated reports deployed
+%c✅ 95% SQL performance improvement
+
+%cReady to collaborate? Let's connect!
+%cEmail: devarsh.joshi@example.com
+%cGitHub: github.com/devarsh-joshi
+
+%c💡 This portfolio is GitHub Pages ready!
+        `, 
+            'color: #3b82f6; font-size: 16px; font-weight: bold;',
+            '',
+            'color: #10b981; font-weight: bold;',
+            'color: #f59e0b;',
+            'color: #f59e0b;', 
+            'color: #f59e0b;',
+            'color: #f59e0b;',
+            'color: #3b82f6; font-weight: bold;',
+            'color: #64748b;',
+            'color: #64748b;',
+            'color: #8b5cf6; font-style: italic;'
+        );
+        
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            const loadTime = performance.now();
+            console.log(`Portfolio loaded in ${loadTime.toFixed(2)}ms`);
+        });
+    </script>
+</body>
+</html>
